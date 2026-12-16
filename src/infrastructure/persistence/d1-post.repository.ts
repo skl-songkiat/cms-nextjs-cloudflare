@@ -29,7 +29,7 @@ export class D1PostRepository implements PostRepositoryPort {
             .prepare(
                 `SELECT * FROM posts
                 WHERE status = 'PUBLISHED'
-                ORDER BY published_at describe, id DESC 
+                ORDER BY published_at DESC, id DESC
                 LIMIT ?`
             )
             .bind(limit)
