@@ -1,0 +1,13 @@
+node_modules
+.env*
+.next
+next-env.d.ts
+/dist/
+.vinext/
+.cloudflare/
+.secrets
+docker-compose.yml
+Dockerfile
+.dev.vars
+.wrangler/
+cloudflare.config.ts
