@@ -1,6 +1,5 @@
-import { EdgeCachePort, PostRepositoryPort } from "@/src/domain/post/post.ports";
+import { CACHE_KEYS, EdgeCachePort, PostRepositoryPort } from "@/src/domain/post/post.ports";
 import { PostProps } from "@/src/domain/post/post.props.interface";
-import { CACHE_KEYS } from "@/src/infrastructure/storage/kv-edge-cache.adapter";
 
 const PUBLISHED_LIST_TTL_SECONDS = 300;
 

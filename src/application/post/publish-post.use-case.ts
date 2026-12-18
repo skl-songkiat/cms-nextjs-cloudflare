@@ -26,17 +26,22 @@ export class PublishPostUseCase {
         }
 
         const previousVersion = post.getVersion();
+
         post.publish(new Date());
+
         await this.postRepo.save(post, previousVersion);
+
         const edgeCachePurged = await this.safePurgeCache(post.getSlug());
+
         const snapshot = post.toPrimitives();
+
         return {
             id: snapshot.id,
             slug: snapshot.slug,
             status: snapshot.status,
             publishedAt: snapshot.publishedAt ?? new Date().toISOString(),
             edgeCachePurged,
-        }
+        };
     }
 
     private async safePurgeCache(slug: string): Promise<boolean> {

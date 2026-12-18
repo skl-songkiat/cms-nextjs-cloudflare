@@ -18,11 +18,10 @@ export async function POST(request: Request): Promise<NextResponse> {
             );
         }
 
-        const { mediaStorage } = createAppContainer();
-        const uploaded = await mediaStorage.uploadImage({
+        const { uploadCoverMediaUseCase } = createAppContainer();
+        const uploaded = await uploadCoverMediaUseCase.execute({
             bytes: await file.arrayBuffer(),
             mimeType: file.type,
-            folder: 'posts/covers',
         });
 
         return NextResponse.json(uploaded, { status: 201 });

@@ -1,9 +1,5 @@
-import { EdgeCachePort } from "@/src/domain/post/post.ports";
-
-export const CACHE_KEYS = {
-    publishedList: 'cache:posts:published:v1',
-    postBySlug: (slug: string) => `cache:posts:slug:${slug}:v1`,
-}
+import { CACHE_KEYS, EdgeCachePort } from "@/src/domain/post/post.ports";
+export { CACHE_KEYS };
 
 export class KvEdgeCacheAdapter implements EdgeCachePort {
 

@@ -28,3 +28,8 @@ export interface EdgeCachePort {
     setJson<T>(key: string, value: T, ttlSeconds: number): Promise<void>;
     purgePostCache(slug: string): Promise<void>; 
 }
+
+export const CACHE_KEYS = {
+    publishedList: 'cache:posts:published:v1',
+    postBySlug: (slug: string) => `cache:posts:slug:${slug}:v1`,
+}

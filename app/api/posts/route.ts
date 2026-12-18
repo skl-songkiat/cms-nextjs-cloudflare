@@ -1,6 +1,7 @@
 import { Post } from "@/src/domain/post/post.entity";
 import { createAppContainer } from "@/src/infrastructure/container";
 import { mapErrorTONextResponse } from "@/src/presentation/http/api-response.helper";
+import { requireSessionUser } from "@/src/presentation/http/session.helper";
 import { NextResponse } from "vinext/shims/server";
 
 export async function GET(): Promise<NextResponse> {
@@ -22,9 +23,10 @@ export async function GET(): Promise<NextResponse> {
 
 export async function POST(request: Request): Promise<NextResponse> {
     try {
-        const authorEmail = request.headers.get('cf-access-authenticated-user-email');
-        if (!authorEmail && process.env.NODE_ENV === 'production') {
-            return NextResponse.json({ error: 'Unauthorized' }, {status: 401});
+        const authorId = request.headers.get('cf-access-authenticated-user-email') ?? (await requireSessionUser(request).then((u)=> u.sub).catch(()=>null));
+
+        if (!authorId && process.env.NODE_ENV === 'production') {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
         const body = (await request.json()) as {
@@ -34,19 +36,16 @@ export async function POST(request: Request): Promise<NextResponse> {
             coverImageUrl?: string | null;
         };
 
-        const post = Post.createDraft({
-            id: crypto.randomUUID(),
-            authorId: authorEmail ?? 'local-dev-author',
+        const { createPostUseCase } = createAppContainer();
+        const created = await createPostUseCase.execute({
+            authorId: authorId ?? 'local-dev-author',
             title: body.title ?? '',
-            rawSlug: body.slug ?? '',
+            slug: body.slug ?? '',
             contentMarkdown: body.contentMarkdown ?? '',
             coverImageUrl: body.coverImageUrl ?? null,
         });
 
-        const { postRepo } = createAppContainer();
-        await postRepo.save(post);
-
-        return NextResponse.json(post.toPrimitives(), {status: 201 });
+        return NextResponse.json(created, {status: 201 });
     } catch (error) {
         return mapErrorTONextResponse(error);
     }

@@ -1,4 +1,3 @@
-import { throwIfInsideCacheScope } from "vinext/shims/headers";
 import { CreateDraftParams } from "./create.draft.params.interface";
 import { PostProps } from "./post.props.interface";
 import { PostStatus } from "./post.status.enum";
@@ -117,5 +116,24 @@ export class Post {
             createdAt: this.createdAt,
             updatedAt: this.updatedAt,
         }
+    }
+
+    public updateContent(
+        title: string,
+        contentMarkdown: string,
+        coverImageUrl?: string | null,
+        now: Date = new Date(),
+    ): void {
+        const cleanTitle = title.trim();
+        if (cleanTitle.length < 5 || cleanTitle.length > 200) {
+            throw new Error('INVALID_TITLE: Title must be between 5 and 200 characters.');
+        }
+        this.title = cleanTitle;
+        this.contentMarkdown = contentMarkdown;
+        if (coverImageUrl !== undefined) {
+            this.coverImageUrl = coverImageUrl;
+        }
+        this.updatedAt = now.toISOString();
+        this.version += 1;
     }
 }

@@ -1,5 +1,6 @@
 import { createAppContainer } from "@/src/infrastructure/container";
 import { mapErrorTONextResponse } from "@/src/presentation/http/api-response.helper";
+import { requireSessionUser } from "@/src/presentation/http/session.helper";
 import { NextResponse } from "vinext/shims/server";
 
 const UUID_V4_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -26,4 +27,5 @@ export async function PATCH(
     } catch (error) {
         return mapErrorTONextResponse(error);
     }
+
 }
