@@ -73,7 +73,7 @@ export class User {
 
     public assertCanLogin(): void {
         if (this.status === UserStatus.PENDING) {
-            throw new Error('ACCOUNT_PENDING: Your account is pending approval. Please wait for an administrator to approva');
+           throw new Error('ACCOUNT_PENDING_APPROVAL: Your account is pending approval. Please wait for an administrator to approve.');
         }
 
         if (this.status === UserStatus.REJECTED) {
