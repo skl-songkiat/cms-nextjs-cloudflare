@@ -1,12 +1,13 @@
 import { createAppContainer } from '@/src/infrastructure/container';
 import { mapErrorTONextResponse } from '@/src/presentation/http/api-response.helper';
+import { requireSessionUser } from '@/src/presentation/http/session.helper';
 import { NextResponse } from "vinext/shims/server";
 
 export async function POST(request: Request): Promise<NextResponse> {
     try {
-        const authorEmail = request.headers.get('cf-access-authenticated-user-email');
-        if (!authorEmail && process.env.NODE_ENV === 'production') {
-            return NextResponse.json({ error: 'Unauthorized'}, { status: 401 });
+        const cfAccessEmail = request.headers.get('cf-access-authenticated-user-email');
+        if (!cfAccessEmail) {
+            await requireSessionUser(request);
         }
 
         const formData = await request.formData();

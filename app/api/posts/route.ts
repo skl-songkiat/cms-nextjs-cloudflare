@@ -23,11 +23,8 @@ export async function GET(): Promise<NextResponse> {
 
 export async function POST(request: Request): Promise<NextResponse> {
     try {
-        const authorId = request.headers.get('cf-access-authenticated-user-email') ?? (await requireSessionUser(request).then((u)=> u.sub).catch(()=>null));
-
-        if (!authorId && process.env.NODE_ENV === 'production') {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
+        const cfAccessEmail = request.headers.get('cf-access-authenticated-user-email');
+        const authorId = cfAccessEmail ?? (await requireSessionUser(request)).sub;
 
         const body = (await request.json()) as {
             title: string;

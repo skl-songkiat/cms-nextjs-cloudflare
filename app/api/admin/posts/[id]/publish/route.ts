@@ -10,9 +10,9 @@ export async function PATCH(
     context: { params: Promise<{ id: string}> },
 ): Promise<NextResponse> {
     try {
-        const authorEmail = request.headers.get('cf-access-authenticated-user-email');
-        if (!authorEmail && process.env.NODE_ENV === 'production') {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        const cfAccessEmail = request.headers.get('cf-access-authenticated-user-email');
+        if (!cfAccessEmail) {
+            await requireSessionUser(request);
         }
 
         const { id } = await context.params;
