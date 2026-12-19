@@ -45,35 +45,35 @@ export class D1UserRepository implements UserRepositoryPort {
         const u = user.toPrimitives();
         await this.db
             .prepare(`INSERT INTO users (
-                id, 
-                email, 
-                password_hash, 
-                display_name, 
-                role, 
-                status, 
-                approved_by, 
-                approved_at, 
-                created_at,
-                )<br> 
-                VALUE (?, ?, ?, ?, ?, ?, ?, ?, ?)<br> 
-                ON CONFLICT(id) DO UPDATE SET<br>
-                display_name = excluded.display_name, <br>
-                role = excluded.role, <br>
-                status = excluded.status, <br>
-                approved_by = excluded.approved_by, <br>
-                approved_at = excluded.approved_at`,)
-                .bind(
-                    u.id,
-                    u.email,
-                    u.passwordHash,
-                    u.displayName,
-                    u.role,
-                    u.status,
-                    u.approvedBy,
-                    u.approvedAt,
-                    u.createdAt,
-                )
-                .run();
+                id,
+                email,
+                password_hash,
+                display_name,
+                role,
+                status,
+                approved_by,
+                approved_at,
+                created_at
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
+                display_name = excluded.display_name,
+                role = excluded.role,
+                status = excluded.status,
+                approved_by = excluded.approved_by,
+                approved_at = excluded.approved_at`)
+            .bind(
+                u.id,
+                u.email,
+                u.passwordHash,
+                u.displayName,
+                u.role,
+                u.status,
+                u.approvedBy,
+                u.approvedAt,
+                u.createdAt,
+            )
+            .run();
     }
 
     private mapRowToEntity(row: D1UserRow) : User {
