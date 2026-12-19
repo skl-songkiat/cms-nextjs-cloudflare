@@ -27,8 +27,10 @@ export class ApproveUserUseCase {
             throw new Error('USER_NOT_FOUND: Target user was not found.');
         }
 
-        if ( input.action === 'REJECT') {
+        if (input.action === 'REJECT') {
             targetUser.reject(input.adminId);
+        } else {
+            targetUser.approve(input.adminId);
         }
 
         await this.userRepo.save(targetUser);

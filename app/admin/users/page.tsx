@@ -53,8 +53,8 @@ export default function AdminUsersPage() {
                         <div className="flex gap-2">
                             <button 
                                 type="button"
-                                onClick={()=>handleAction(u.id, 'APPROVE')}
-                                disabled={u.status  === 'APPROVE'}
+                                onClick={() => handleAction(u.id, 'APPROVE')}
+                                disabled={u.status  === 'APPROVED'}
                                 className='rounded bg-green-600 px-3 py-1 text-sm text-white disabled:opacity-40'>
                                     Approve
                             </button>
