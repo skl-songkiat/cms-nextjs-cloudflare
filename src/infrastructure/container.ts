@@ -15,6 +15,8 @@ import { GetPostForEditUseCase } from "../application/post/get-post-for-edit.use
 import { UpdatePostUseCase } from "../application/post/update-post.use-case";
 import { UploadCoverMediaUseCase } from "../application/post/upload-cover-media.use-case";
 import { ListUsersUseCase } from "../application/user/list-users.use-case";
+import { GetAllPostUseCase } from "../application/post/get-all-post.use-case";
+import { CookieSessionUserProvider } from "./auth/cookie-session-user.provider";
 
 interface CloudflareAppEnv {
     DB: D1Database;
@@ -32,6 +34,7 @@ export function createAppContainer() {
     const edgeCache = new KvEdgeCacheAdapter(cfEnv.BLOG_CACHE);
     const userRepo = new D1UserRepository(cfEnv.DB);
     const authService = new CryptoAuthAdapter(cfEnv.JWT_SECRET);
+    const currentUserProvider = new CookieSessionUserProvider(authService);
 
     return {
         postRepo,
@@ -49,5 +52,6 @@ export function createAppContainer() {
         updatePostUseCase: new UpdatePostUseCase(postRepo, edgeCache),
         uploadCoverMediaUseCase: new UploadCoverMediaUseCase(mediaStorage),
         listUsersUseCase: new ListUsersUseCase(userRepo),
+        getPostAllUseCase: new GetAllPostUseCase(postRepo, edgeCache, currentUserProvider),
     }
 }

@@ -5,6 +5,17 @@ import { PostStatus } from "@/src/domain/post/post.status.enum";
 export class D1PostRepository implements PostRepositoryPort {
 
     constructor(private readonly db: D1Database) {}
+    public async findAllByOwn(userId: string): Promise<Post[]> {
+        const { results } = await this.db
+            .prepare(`SELECT * FROM posts WHERE author_id = ? LIMIT 20`)
+            .bind(userId)
+            .all<D1PostRow>();
+        
+            return (results ?? []).map((row) => this.mapRowToEntity(row));
+    }
+    delete(id: string): Promise<void> {
+        throw new Error("Method not implemented.");
+    }
 
     public async findById(id: string): Promise<Post | null> {
         const row = await this.db

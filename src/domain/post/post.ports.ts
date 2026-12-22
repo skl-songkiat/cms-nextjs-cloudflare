@@ -12,10 +12,12 @@ export interface UploadedMedia {
 }
 
 export interface PostRepositoryPort {
+    findAllByOwn(userId: string): Promise<Post[]>;
     findById(id: string): Promise<Post | null>;
     findBySlug(slug: string): Promise<Post | null>;
     findPublished(limit: number): Promise<Post[]>;
     save(post: Post, expectedVersion?: number): Promise<void>;
+    delete(id: string): Promise<void>;
 }
 
 export interface MediaStoragePort {
@@ -32,4 +34,5 @@ export interface EdgeCachePort {
 export const CACHE_KEYS = {
     publishedList: 'cache:posts:published:v1',
     postBySlug: (slug: string) => `cache:posts:slug:${slug}:v1`,
+    postAllByUser: (userId: string) => `cache:ports:all:${userId}:v1`,
 }

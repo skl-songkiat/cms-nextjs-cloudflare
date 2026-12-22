@@ -1,29 +1,27 @@
 'use client'
 
-import { getCurrentSession } from "@/src/presentation/http/current-session.helper";
-import { useAdminSession } from "@/src/presentation/providers/admin-session.provider";
+import { SessionUserView } from "@/src/application/post/get-all-post.use-case";
+import { PostProps } from "@/src/domain/post/post.props.interface";
 import { useEffect, useState } from "react";
 import Link from "vinext/shims/link";
 import { useRouter } from "vinext/shims/navigation";
 
-interface PostSummary {
-    id: string,
-    title: string,
-    slug: string;
-    status: string;
-    updateAt: string;
-}
-
 export default function AdminDashboardPage() {
     const router = useRouter();
-    const [posts, setPosts] = useState<PostSummary[]>([]);
+    const [user, setUser] = useState<SessionUserView | null>(null);
+    const [posts, setPosts] = useState<PostProps[]>([]);
     const [loading, setLoading] = useState(true);
-    const session = useAdminSession();
 
     useEffect(() => {
-        fetch('/api/posts')
-            .then((res) => res.json())
-            .then((data) => setPosts(Array.isArray(data) ? data : []))
+        fetch('/api/posts/all')
+            .then((res) => {
+                if (!res.ok) throw new Error("Failed to load");
+                return res.json() as Promise<{ user: SessionUserView; posts: PostProps[] }>
+            })
+            .then((data) => {
+                setUser(data.user);
+                setPosts(data.posts);
+            })
             .finally(() => setLoading(false));
     }, []);
 
@@ -42,7 +40,7 @@ export default function AdminDashboardPage() {
                     </Link>
                     
                     {
-                        session?.role === 'ADMIN' && ( 
+                        user?.role === 'ADMIN' && ( 
                             <Link href="/admin/users" className="rounded border px-4 py-2 text-sm">
                                 อนุมัติสมาชิก
                             </Link>
