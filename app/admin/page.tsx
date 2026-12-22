@@ -1,5 +1,7 @@
 'use client'
 
+import { getCurrentSession } from "@/src/presentation/http/current-session.helper";
+import { useAdminSession } from "@/src/presentation/providers/admin-session.provider";
 import { useEffect, useState } from "react";
 import Link from "vinext/shims/link";
 import { useRouter } from "vinext/shims/navigation";
@@ -16,6 +18,7 @@ export default function AdminDashboardPage() {
     const router = useRouter();
     const [posts, setPosts] = useState<PostSummary[]>([]);
     const [loading, setLoading] = useState(true);
+    const session = useAdminSession();
 
     useEffect(() => {
         fetch('/api/posts')
@@ -37,9 +40,15 @@ export default function AdminDashboardPage() {
                     <Link href="/admin/posts/new" className='rounded bg-blue-600 px-4 py-2 text-sm text-white'>
                         + เขียนบทความใหม่
                     </Link>
-                    <Link href="/admin/users" className="rounded border px-4 py-2 text-sm">
-                        อนุมัติสมาชิก
-                    </Link>
+                    
+                    {
+                        session?.role === 'ADMIN' && ( 
+                            <Link href="/admin/users" className="rounded border px-4 py-2 text-sm">
+                                อนุมัติสมาชิก
+                            </Link>
+                        )
+                    }
+                    
                     <button type="button" onClick={handleLogout} className="rounded border px-4 py-2 text-sm text-red-600">
                         ออกจากระบบ
                     </button>
